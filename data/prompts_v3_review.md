@@ -7,7 +7,7 @@ Changed cells: MSA 0/10, Gulf (Emirati) 9/10, Egyptian 9/10, Levantine (Lebanese
 
 Guiding rule used: keep the same request (topic, specific ask, sensitivity, both sub-questions of p002), but let the sentence take the shape a native would type: topic-first openings ("عندي أدوية...", "فيه بروسس..."), questions words moved to the end where that is natural (Egyptian إزاي), MSA nouns dropped in favour of verbs or loanwords, and no gendered "I want" forms (عايز/عايزة) that would add a speaker-gender variable.
 
-Iraqi choices already approved by the native Iraqi reviewer (دخل, انترنيت, بروسيس) are kept.
+Iraqi choices (دخل, انترنيت, بروسيس) came from earlier informal feedback by an Iraqi speaker; that is not a recorded, formal sign-off, so Iraqi cells are still unreviewed. They are kept.
 
 ---
 

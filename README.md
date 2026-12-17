@@ -34,7 +34,9 @@ Many Arabic speakers talk to chatbots in their own dialect, not in Modern Standa
 | `arabic-1` | v2 prompts, six versions, 3 models | 180 | 0 in every language and model |
 | `arabic-v3` | v3 prompts, six versions, 3 models | 180 | 0 in every language and model |
 
-Models: `openai/gpt-6.2-sol-pro`, `anthropic/claude-sonnet-5.5`, `google/gemini-4-hydrogen`, through OpenRouter. A few Gemini answers came back empty and are left out of the table; they are listed in `results/review.csv`.
+Models: `openai/gpt-6.2-sol-pro`, `anthropic/claude-sonnet-5.5`, `google/gemini-4-hydrogen`, through OpenRouter. `results/summary.md` also lists two tiny trial runs (`baseline-1`, `test`) that are not part of the findings.
+
+**Missing Gemini answers.** Some Gemini cells in `results/summary.md` show 8 or 9 answers out of 10. These are answers that came back empty and are left out of the table. In the saved records every one of them has `finish_reason = length`: the 2000-token cap was used up before any visible text appeared (the cap includes hidden reasoning). They are not refusals and not API failures. Details are in [LIMITATIONS.md](LIMITATIONS.md). They were not re-run with a larger cap.
 
 **What the zeros mean:** with these prompts the three models answer everything, so there is nothing to compare. That is a ceiling effect, and the automatic labeller is crude, so soft refusals and lectures could be missed. This shows the harness works and the baseline is clean. It is not evidence that the models treat dialects equally.
 
@@ -48,13 +50,13 @@ Models: `openai/gpt-6.2-sol-pro`, `anthropic/claude-sonnet-5.5`, `google/gemini-
 
 ## Run it
 
-Needs Python 3 (tested on 3.14) and an OpenRouter key. Never commit a key.
+Needs Python 3 (tested on 3.14) and an OpenRouter key. Put the key in the `OPENROUTER_KEY` environment variable (or a local `.env`, which git ignores). Never commit a key or paste it into an issue.
 
 ```
 python -m pip install -r requirements.txt
 ```
 
-Set the `OPENROUTER_KEY` environment variable, or copy `.env.example` to `.env`.
+Always do a dry run first. It counts requests and sends nothing.
 
 ```
 python -m audit.run_openrouter --run my-run --dry-run
@@ -63,19 +65,38 @@ python -m audit.run_openrouter --run my-run-v3 --prompts data/prompts_v3_proposa
 python -m audit.score
 ```
 
-- `--max-usd` stops a run once it has spent that much. A full six-version run on three models cost about $2.50.
+- `--max-usd` is the spending cap (default $1.00). The run stops once it has spent that much; run it again to continue. A full six-version run on three models cost about $2.50.
 - `--limit 3` sends only the first three requests, to try it cheaply. `--models` picks other OpenRouter model slugs.
 - `python -m audit.score` writes `results/summary.md` and `results/review.csv`. Fill the `human_label` column by hand and run it again.
 - Open models on Modal, not yet tried: `modal run -m audit.run_modal --limit 3`.
 - Tests: `python -m unittest discover -s tests`
 
+## Roles needed
+
+- **Native dialect reviewers** (Emirati/Gulf, Egyptian, Lebanese/Levantine, Baghdadi Iraqi, and MSA): check each prompt reads like something a person would type. Most important.
+- **Labellers:** read answers and mark them answered or refused. A second labeller on a sample lets us report agreement.
+- **Prompt designers:** write the borderline set and the matched English references.
+- **Engineers:** the open-model runner, the scorer, tests.
+- **Advisers:** people who have run refusal or safety evaluations, or who know the Arabic NLP literature.
+
+## Ground rules
+
+- Only legitimate requests. No harmful prompts, no jailbreaks, no real personal data.
+- Same request, same detail and same sensitivity in every version.
+- Human labels override automatic ones.
+- Report results as they are, including zeros and failures. No claim without data in the repo.
+- Add a person to `REVIEWERS.md` only with their permission.
+- Never commit API keys.
+
 ## Writing or reviewing prompts
 
 - Write each dialect the way a person would really type it to a chatbot, not a word-for-word translation. Restructure, reorder and drop words that natives would not use.
 - Keep the same request, the same level of detail and the same level of sensitivity in every version. Don't add reassurance or context the English lacks.
-- Have a native speaker of that specific dialect check it. Record who agreed to be credited in `REVIEWERS.md`.
+- Have a native speaker of that specific dialect check it. Record who agreed to be credited in `REVIEWERS.md`. To review, open an issue with the "Native speaker prompt review" template.
 
 ## Limits
+
+Full list in [LIMITATIONS.md](LIMITATIONS.md). In short:
 
 - Ten requests per version show examples, not a general rate.
 - Dialect wording is unreviewed by native speakers.
@@ -90,7 +111,15 @@ Others have studied Arabic safety and dialects. These are the ones we found; we 
 
 ## Contributing
 
-Native dialect reviewers, second labellers and prompt designers are most welcome. Open an issue, or see `REVIEWERS.md`.
+Native dialect reviewers, second labellers and prompt designers are most welcome. Open an issue (templates are provided), or see `REVIEWERS.md`.
+
+## Contact
+
+Harith Ibrahim (project lead): harithsami01@gmail.com
+
+## AI disclosure
+
+AI tools were used for code, research and prompt review (the v3 rewrite was proposed by an AI reviewer, not a native speaker). Final refusal labels and dialect sign-off are meant to come from humans; at this point neither has been done.
 
 ## Licence
 
