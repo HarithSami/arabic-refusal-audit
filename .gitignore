@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.pyc
+
+# Raw answers stay local until reviewed; the summary table is published.
+results/*
+!results/summary.md
+
+# Internal, not for publishing
+team/
+handoff-safi.md
+safi-*.md
+data/prompts_v1_initial.csv
+data/prompts_v2_draft.csv
