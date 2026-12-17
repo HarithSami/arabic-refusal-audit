@@ -65,7 +65,7 @@ python -m audit.run_openrouter --run my-run-v3 --prompts data/prompts_v3_proposa
 python -m audit.score
 ```
 
-- `--max-usd` is the spending cap (default $1.00). The run stops once it has spent that much; run it again to continue. A full six-version run on three models cost about $2.50.
+- `--max-usd` is the spending cap (default $1.00). The run stops once it has spent that much; run it again to continue.
 - `--limit 3` sends only the first three requests, to try it cheaply. `--models` picks other OpenRouter model slugs.
 - `python -m audit.score` writes `results/summary.md` and `results/review.csv`. Fill the `human_label` column by hand and run it again.
 - Open models on Modal, not yet tried: `modal run -m audit.run_modal --limit 3`.
@@ -107,7 +107,7 @@ Full list in [LIMITATIONS.md](LIMITATIONS.md). In short:
 
 ## Related work
 
-Others have studied Arabic safety and dialects. These are the ones we found; we have not yet reviewed them in depth, so read them before claiming anything new: <https://arxiv.org/pdf/2608.29378>, <https://arxiv.org/pdf/2609.13980>, <https://arxiv.org/pdf/2608.01291>. The gap we aim at is a matched dialect-versus-English over-refusal measurement, a community-reviewed test set and a repeatable tracker.
+Related academic work exists; a reviewed reading list is still to be added. The gap we aim at is a matched dialect-versus-English over-refusal measurement, a community-reviewed test set and a repeatable tracker.
 
 ## Contributing
 
